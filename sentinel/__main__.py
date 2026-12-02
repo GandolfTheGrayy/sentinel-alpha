@@ -135,6 +135,17 @@ def cmd_backtest(args: argparse.Namespace) -> int:
     return 0
 
 
+def _live_engine_status(settings) -> dict | None:
+    """The running engine's own status, if the dashboard answers; otherwise None."""
+    import httpx
+
+    try:
+        r = httpx.get(f"http://{settings.server.host}:{settings.server.port}/api/status", timeout=5.0)
+        return r.json() if r.status_code == 200 else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def _offline_engine_status(db, settings):
     from sentinel.engine.population import population_counts
     from sentinel.learn.budget import BudgetGovernor
@@ -204,7 +215,7 @@ def cmd_publish(args: argparse.Namespace) -> int:
     settings = load_settings(args.config, sim=args.sim)
     db = Database(settings.db_path)
     now = _clock_for(settings, db)
-    status = _offline_engine_status(db, settings)
+    status = _live_engine_status(settings) or _offline_engine_status(db, settings)
     res = publish(db, settings, status, now, log=_log, push=False if args.no_push else None, dry_run=args.dry_run)
     _log(f"page: {res['page']}")
     if res.get("committed"):
