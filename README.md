@@ -128,8 +128,12 @@ Simulation mode (`--sim`) uses a deterministic synthetic market and its own data
 
 ## Running 24/7 on Windows
 
-`scripts/install_task.ps1` registers a Scheduled Task that starts Sentinel at logon and
-restarts it if it stops; `scripts/uninstall_task.ps1` removes it. On a server without an
+`scripts/install_task.ps1` registers a Scheduled Task that starts Sentinel at logon,
+restarts it if it stops, and checks every 10 minutes that it is running (so an engine
+killed by a closed console or a sign-out comes back without a new logon);
+`scripts/uninstall_task.ps1` removes it. Stopping the task does not stop the python
+processes, so to restart by hand stop the task, end the two `python.exe` processes, and
+start the task again. On a server without an
 interactive Claude login, use `claude setup-token`. Logs go to `logs/`.
 
 ## Safety
