@@ -1,0 +1,7 @@
+exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pnl_r,fees,hold_minutes,exit_reason
+2026-12-05T15:00:00Z,2026-12-04T15:00:00Z,trend_ema#1,trend_ema,XLK,short,51.0,161.598235,160.8,40.71,0.3909,0.0,1440.0,time
+2026-12-05T15:00:00Z,2026-12-04T15:00:00Z,trend_ema#5,trend_ema,XLK,short,6.0,161.71,160.8,5.46,0.4715,0.0,1440.0,time
+2026-12-05T15:15:00Z,2026-12-04T15:15:00Z,trend_ema#1,trend_ema,AMD,short,10.0,445.608,450.675,-50.67,-0.3655,0.0,1440.0,time
+2026-12-05T15:15:00Z,2026-12-04T15:15:00Z,trend_ema#5,trend_ema,AMD,short,1.0,445.65,450.675,-5.025,-0.3636,0.0,1440.0,time
+2026-12-06T04:15:00Z,2026-12-04T14:45:00Z,trend_ema#4,trend_ema,XLK,short,6.0,161.856667,160.8,6.34,0.5125,0.0,2250.0,time
+2026-12-06T04:30:00Z,2026-12-04T15:00:00Z,trend_ema#4,trend_ema,AMD,short,1.0,448.5,450.675,-2.175,-0.1479,0.0,2250.0,time
