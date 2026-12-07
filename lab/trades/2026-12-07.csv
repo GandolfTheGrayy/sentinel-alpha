@@ -22,3 +22,6 @@ exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pn
 2026-12-07T15:21:00Z,2026-12-07T15:00:00Z,trend_ema#8,trend_ema,AAPL,long,2.0,350.52,348.035,-4.97,-1.0115,0.0,21.0,stop
 2026-12-07T15:23:00Z,2026-12-07T15:15:00Z,breakout_orb#1,breakout_orb,XLE,short,128.0,62.95,63.19,-30.72,-0.9026,0.0,8.0,stop
 2026-12-07T16:12:00Z,2026-12-07T15:45:00Z,meanrev_bb#5,meanrev_bb,IWM,long,3.0,273.15,272.36,-2.37,-0.9709,0.0,27.0,stop
+2026-12-07T17:00:00Z,2026-12-07T14:45:00Z,meanrev_bb#3,meanrev_bb,MSFT,short,5.0,459.212,452.37,34.21,1.9063,0.0,135.0,signal
+2026-12-07T17:30:00Z,2026-12-07T15:00:00Z,meanrev_bb#3,meanrev_bb,XOM,short,16.0,164.61,162.98,26.08,1.9001,0.0,150.0,signal
+2026-12-07T17:30:00Z,2026-12-07T17:00:00Z,trend_ema#7,trend_ema,AMZN,long,3.0,256.22,254.9,-3.96,-0.8632,0.0,30.0,signal
