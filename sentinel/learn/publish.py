@@ -1,25 +1,37 @@
-"""Daily journal: one markdown page per day under lab/journal/, committed and pushed with lab/memory.md.
+"""Publishing the lab's output to the repository: journal pages, trade and equity data, lab memory.
 
 Everything else the lab produces lives in the local database and the gitignored lab/runs, so without
-this job the repository never shows that the engine and the research sessions are running. The page is
-built from the database only; git is driven through subprocess with explicit pathspecs so the commit
-can never sweep in unrelated work sitting in the working tree.
+this the repository never shows that the engine and the research sessions are running.
+
+Each NY day draws a number of commit slots between publish.commits_per_day_min and _max, spread at random
+over publish.window (deterministic per day, so a restart does not redraw). A slot that has come due
+commits whatever changed since the last commit: the day's journal page, the per-day trades CSV, the
+daily equity curve and lab/memory.md. Claude sessions and tournament transitions commit right away on
+top of that. A commit is never empty: if nothing changed, the slot passes without one.
+
+Git is driven through subprocess with explicit pathspecs so a commit can never sweep in unrelated work
+sitting in the working tree.
 """
 from __future__ import annotations
 
+import csv
+import random
 import re
 import subprocess
 from collections import defaultdict
-from datetime import datetime, timedelta
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from typing import Any, Callable
 
-from sentinel.config import Settings
-from sentinel.store.db import Database, to_iso
-from sentinel.util.clock import to_ny
+from sentinel.config import PublishCfg, Settings
+from sentinel.store.db import Database, from_iso, to_iso
+from sentinel.util.clock import NY, to_ny
 
 WINDOW_HOURS = 24
 SUMMARY_TAG = "<!-- summary: "
+PLAN_KEY = "publish_plan"
+LAST_KEY = "publish_last_commit"
+TRADE_COLUMNS = ("exit_ts", "entry_ts", "variant_id", "family", "symbol", "side", "qty", "entry_price", "exit_price", "pnl", "pnl_r", "fees", "hold_minutes", "exit_reason")
 
 
 def _money(x: float | None) -> str:
@@ -35,6 +47,51 @@ def _demote(md: str, levels: int = 3) -> str:
     return re.sub(r"^(#{1,3})(\s)", lambda m: "#" * min(6, len(m.group(1)) + levels) + m.group(2), md, flags=re.M)
 
 
+# ---- the day's commit slots ---------------------------------------------------------------
+def _parse_window(window: str) -> tuple[int, int]:
+    """'06:00-23:30' -> seconds after midnight of the start and the end."""
+    a, b = window.split("-")
+    h1, m1 = (int(x) for x in a.strip().split(":"))
+    h2, m2 = (int(x) for x in b.strip().split(":"))
+    start, end = h1 * 3600 + m1 * 60, h2 * 3600 + m2 * 60
+    if end <= start:
+        raise ValueError(f"publish.window must run forwards within one day: {window!r}")
+    return start, end
+
+
+def plan_for_day(day: date, cfg: PublishCfg) -> list[datetime]:
+    """The commit slots for one NY day. Deterministic for the day, so a restart keeps the same plan."""
+    rng = random.Random(f"sentinel-publish:{day.isoformat()}")
+    lo, hi = sorted((max(0, cfg.commits_per_day_min), max(0, cfg.commits_per_day_max)))
+    k = rng.randint(lo, hi)
+    start, end = _parse_window(cfg.window)
+    midnight = datetime.combine(day, time(0, 0), tzinfo=NY)
+    return sorted(midnight + timedelta(seconds=start + rng.random() * (end - start)) for _ in range(k))
+
+
+def todays_plan(db: Database, cfg: PublishCfg, now: datetime) -> dict[str, Any]:
+    """The stored plan for the current NY day, drawn on first use."""
+    day = to_ny(now).date().isoformat()
+    plan = db.kv_get(PLAN_KEY) or {}
+    if plan.get("day") != day or not isinstance(plan.get("slots"), list):
+        plan = {"day": day, "slots": [to_iso(t) for t in plan_for_day(date.fromisoformat(day), cfg)], "done": 0}
+        db.kv_set(PLAN_KEY, plan)
+    return plan
+
+
+def slot_due(db: Database, cfg: PublishCfg, now: datetime) -> tuple[bool, dict[str, Any]]:
+    plan = todays_plan(db, cfg, now)
+    pending = [s for s in plan["slots"][int(plan.get("done") or 0):] if from_iso(s) <= now]
+    return bool(pending), plan
+
+
+def _consume_slots(db: Database, plan: dict[str, Any], now: datetime) -> None:
+    """Every slot up to now counts as served by this commit, so a backlog never turns into a burst."""
+    plan["done"] = sum(1 for s in plan["slots"] if from_iso(s) <= now)
+    db.kv_set(PLAN_KEY, plan)
+
+
+# ---- the journal page -----------------------------------------------------------------------
 def _collapse(events: list[dict[str, Any]], cap: int = 25) -> list[str]:
     """One line per distinct message (broker payloads stripped), with a count and the first and last time it fired."""
     groups: dict[tuple[str, str, str], dict[str, Any]] = {}
@@ -93,7 +150,8 @@ def build_journal(db: Database, settings: Settings, status: dict[str, Any], now:
     L.append(f"{SUMMARY_TAG}{len(trades)} trades, {_money(pnl)} P&L, equity {equity:,.0f} -->")
     L.append(f"# Sentinel journal — {day}")
     L.append("")
-    L.append(f"Mode **{status.get('mode') or settings.mode}** · engine {state} · written {to_iso(now)} · covers the {WINDOW_HOURS} hours before that.")
+    L.append(f"Mode **{status.get('mode') or settings.mode}** · engine {state} · written {to_iso(now)} · covers the {WINDOW_HOURS} hours before that. "
+             f"Closed trades are in [trades/{day}.csv](../trades/{day}.csv); the daily equity curve is in [equity.csv](../equity.csv).")
     L.append("")
     L.append("## Account")
     L.append("")
@@ -150,7 +208,7 @@ def build_journal(db: Database, settings: Settings, status: dict[str, Any], now:
     for r in reversed(runs):
         props = db.proposals(run_id=r["id"], limit=20)
         accepted = sum(1 for p in props if p["status"] == "accepted")
-        run_facts.append({"kind": r["kind"], "id": r["id"], "status": r["status"], "proposals": len(props), "accepted": accepted})
+        run_facts.append({"kind": r["kind"], "id": r["id"], "status": r["status"], "proposals": len(props), "accepted": accepted, "started_at": r.get("started_at") or ""})
         L.append(f"### {r['kind']} session #{r['id']} — {r['status']}, ${float(r.get('cost_usd') or 0):.2f}, {int(r.get('num_turns') or 0)} turns, model {r.get('model', '')}")
         L.append("")
         if r.get("error"):
@@ -180,15 +238,8 @@ def build_journal(db: Database, settings: Settings, status: dict[str, Any], now:
     L.append("---")
     L.append("_Written by `python -m sentinel publish` from the lab database. The analyst's running notebook is [memory.md](../memory.md)._")
     L.append("")
-    facts = {"day": day, "n_trades": len(trades), "pnl": pnl, "equity": equity, "runs": run_facts}
+    facts = {"day": day, "n_trades": len(trades), "pnl": pnl, "equity": equity, "runs": run_facts, "trades": trades}
     return "\n".join(L), facts
-
-
-def commit_message(facts: dict[str, Any]) -> str:
-    msg = f"journal {facts['day']}: {facts['n_trades']} trades, {_money(facts['pnl'])} P&L, equity {facts['equity']:,.0f}"
-    for r in facts.get("runs") or []:
-        msg += f"; {r['kind']} #{r['id']}: {r['proposals']} proposals, {r['accepted']} accepted" if r["status"] == "ok" else f"; {r['kind']} #{r['id']}: {r['status']}"
-    return msg
 
 
 def write_index(journal_dir: Path) -> Path:
@@ -198,10 +249,67 @@ def write_index(journal_dir: Path) -> Path:
         first = page.read_text(encoding="utf-8").split("\n", 1)[0]
         summary = first[len(SUMMARY_TAG):-4].strip() if first.startswith(SUMMARY_TAG) and first.endswith("-->") else ""
         rows.append(f"- [{page.stem}]({page.name})" + (f" — {summary}" if summary else ""))
-    text = "# Sentinel journal\n\nOne page per day, written by the engine after the analyst session: account, trades, population, lifecycle changes, and what Claude found.\n\n" + "\n".join(rows) + "\n"
+    text = ("# Sentinel journal\n\nOne page per day, rewritten through the day as the engine trades and after each Claude session: "
+            "account, trades, population, lifecycle changes, and what Claude found.\n\n" + "\n".join(rows) + "\n")
     idx = journal_dir / "README.md"
     idx.write_text(text, encoding="utf-8", newline="\n")
     return idx
+
+
+# ---- data files -------------------------------------------------------------------------------
+def write_trades_csv(db: Database, trades_dir: Path, now: datetime) -> list[Path]:
+    """One CSV per NY day of closed trades, for today and yesterday (both fully inside a 48 h query)."""
+    trades_dir.mkdir(parents=True, exist_ok=True)
+    today = to_ny(now).date()
+    days = {today.isoformat(), (today - timedelta(days=1)).isoformat()}
+    by_day: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for t in db.trades(limit=50000, since=to_iso(now - timedelta(hours=48)), with_features=False):
+        d = to_ny(from_iso(t["exit_ts"])).date().isoformat()
+        if d in days:
+            by_day[d].append(t)
+    written = []
+    for d, rows in by_day.items():
+        path = trades_dir / f"{d}.csv"
+        with path.open("w", encoding="utf-8", newline="") as fh:
+            w = csv.writer(fh, lineterminator="\n")
+            w.writerow(TRADE_COLUMNS)
+            for t in sorted(rows, key=lambda x: (x["exit_ts"], x["id"])):
+                w.writerow([t.get(c, "") for c in TRADE_COLUMNS])
+        written.append(path)
+    return written
+
+
+def write_equity_csv(db: Database, path: Path) -> Path | None:
+    """The equity curve at one row per NY day (the day's last snapshot)."""
+    rows = db.equity_curve(limit=5_000_000)
+    if not rows:
+        return None
+    last_of_day: dict[str, dict[str, Any]] = {}
+    for r in rows:
+        last_of_day[to_ny(from_iso(r["ts"])).date().isoformat()] = r
+    with path.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(("date", "ts", "equity", "cash", "benchmark"))
+        for d in sorted(last_of_day):
+            r = last_of_day[d]
+            w.writerow((d, r["ts"], r["equity"], r["cash"], r["benchmark"] if r["benchmark"] is not None else ""))
+    return path
+
+
+def commit_message(facts: dict[str, Any], now: datetime, since: str | None, reason: str | None = None) -> str:
+    stamp = to_ny(now).strftime("%Y-%m-%d %H:%M")
+    new = [t for t in facts["trades"] if since is None or t["exit_ts"] > since]
+    if new:
+        body = f"{len(new)} new trades, {_money(sum(float(t['pnl']) for t in new))} P&L"
+    else:
+        body = "no new trades"
+    msg = f"{reason}; " if reason else ""
+    msg += f"journal {stamp} ET: {body}, equity {facts['equity']:,.0f}"
+    if not reason:
+        for r in facts.get("runs") or []:
+            if since is None or r["started_at"] > since:
+                msg += f"; {r['kind']} #{r['id']}: {r['proposals']} proposals, {r['accepted']} accepted" if r["status"] == "ok" else f"; {r['kind']} #{r['id']}: {r['status']}"
+    return msg
 
 
 # ---- git ----------------------------------------------------------------------------------
@@ -218,43 +326,59 @@ def repo_root(git: str, start: Path) -> Path | None:
 
 
 def publish(db: Database, settings: Settings, status: dict[str, Any], now: datetime, *, log: Callable[[str], Any] = print,
-            push: bool | None = None, dry_run: bool = False, lab_dir: Path | None = None, repo: Path | None = None) -> dict[str, Any]:
-    """Write today's page and the index, then commit them with lab/memory.md and push.
+            push: bool | None = None, dry_run: bool = False, lab_dir: Path | None = None, repo: Path | None = None,
+            force: bool = False, reason: str | None = None) -> dict[str, Any]:
+    """Write the day's files and, if a slot is due (or force), commit what changed and push.
 
     Returns what happened; a failed push is reported, not raised, because the commit stands and
     goes out with the next one.
     """
     cfg = settings.publish
     lab = lab_dir or settings.lab_dir
+    plan: dict[str, Any] | None = None
+    if not force and not dry_run:
+        due, plan = slot_due(db, cfg, now)
+        if not due:
+            nxt = next((s for s in plan["slots"][int(plan.get("done") or 0):] if from_iso(s) > now), None)
+            return {"committed": False, "pushed": False, "reason": "no slot due", "next_slot": nxt, "day": plan["day"]}
     journal_dir = lab / "journal"
     journal_dir.mkdir(parents=True, exist_ok=True)
     md, facts = build_journal(db, settings, status, now)
     page = journal_dir / f"{facts['day']}.md"
     page.write_text(md, encoding="utf-8", newline="\n")
     write_index(journal_dir)
-    result: dict[str, Any] = {**facts, "page": str(page), "committed": False, "pushed": False}
+    trades_dir = lab / "trades"
+    write_trades_csv(db, trades_dir, now)
+    equity_csv = write_equity_csv(db, lab / "equity.csv")
+    since = db.kv_get(LAST_KEY)
+    msg = commit_message(facts, now, since, reason)
+    result: dict[str, Any] = {"day": facts["day"], "n_trades": facts["n_trades"], "pnl": facts["pnl"], "equity": facts["equity"],
+                              "page": str(page), "message": msg, "committed": False, "pushed": False}
     if dry_run:
         return result
     repo = repo or repo_root(cfg.git, lab)
     if repo is None:
-        log("publish: lab is not inside a git repository; page written only")
+        log("publish: lab is not inside a git repository; files written only")
         return {**result, "reason": "no repository"}
-    paths = [journal_dir] + ([lab / "memory.md"] if (lab / "memory.md").exists() else [])
+    paths = [p for p in (journal_dir, trades_dir, equity_csv, lab / "memory.md") if p is not None and p.exists()]
     try:
         rel = [p.resolve().relative_to(repo.resolve()).as_posix() for p in paths]
     except ValueError:
-        log("publish: lab is outside the repository; page written only")
+        log("publish: lab is outside the repository; files written only")
         return {**result, "reason": "lab outside repository"}
-    if _git(cfg.git, repo, "check-ignore", "-q", "--", *rel, check=False).returncode == 0:
-        log(f"publish: {lab.name}/ is gitignored; page written only")
+    if _git(cfg.git, repo, "check-ignore", "--", *rel, check=False).returncode == 0:  # exit 0: at least one path is ignored
+        log(f"publish: {lab.name}/ is gitignored; files written only")
         return {**result, "reason": "lab is gitignored"}
     _git(cfg.git, repo, "add", "--", *rel)
     if _git(cfg.git, repo, "diff", "--cached", "--quiet", "--", *rel, check=False).returncode == 0:
+        if plan is not None:
+            _consume_slots(db, plan, now)
         return {**result, "reason": "no changes"}
-    msg = commit_message(facts)
     _git(cfg.git, repo, "commit", "-q", "-m", msg, "--", *rel)
     sha = _git(cfg.git, repo, "rev-parse", "--short", "HEAD").stdout.strip()
-    result.update(committed=True, sha=sha, message=msg)
+    db.kv_set(LAST_KEY, to_iso(now))
+    _consume_slots(db, plan if plan is not None else todays_plan(db, cfg, now), now)
+    result.update(committed=True, sha=sha)
     log(f"publish: committed {sha}: {msg}")
     if cfg.push if push is None else push:
         r = _git(cfg.git, repo, "push", "-q", cfg.remote, "HEAD", check=False)

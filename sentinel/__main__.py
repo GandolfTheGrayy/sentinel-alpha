@@ -215,13 +215,23 @@ def cmd_publish(args: argparse.Namespace) -> int:
     settings = load_settings(args.config, sim=args.sim)
     db = Database(settings.db_path)
     now = _clock_for(settings, db)
+    if args.plan:
+        from sentinel.learn.publish import todays_plan
+        from sentinel.store.db import from_iso
+        from sentinel.util.clock import to_ny
+
+        plan = todays_plan(db, settings.publish, now)
+        _log(f"{plan['day']}: {len(plan['slots'])} commit slots, {plan['done']} served")
+        for s in plan["slots"]:
+            _log("  " + to_ny(from_iso(s)).strftime("%H:%M ET"))
+        return 0
     status = _live_engine_status(settings) or _offline_engine_status(db, settings)
-    res = publish(db, settings, status, now, log=_log, push=False if args.no_push else None, dry_run=args.dry_run)
+    res = publish(db, settings, status, now, log=_log, push=False if args.no_push else None, dry_run=args.dry_run, force=not args.if_due, reason=args.reason)
     _log(f"page: {res['page']}")
     if res.get("committed"):
         _log(f"committed {res['sha']}: {res['message']}" + (" (pushed)" if res.get("pushed") else ""))
     else:
-        _log(f"not committed: {res.get('reason', 'dry run')}")
+        _log(f"not committed: {res.get('reason', 'dry run')}" + (f" (next slot {res['next_slot']})" if res.get("next_slot") else ""))
     if res.get("push_error"):
         _log(f"push failed: {res['push_error']}")
         return 1
@@ -343,9 +353,12 @@ def main(argv: list[str] | None = None) -> int:
     for name, help_ in (("tournament", "evaluate, apply lifecycle, reallocate"), ("attribution", "rebuild the factor report"), ("optimize", "run the parameter search")):
         j = sub.add_parser(name, help=help_)
         j.set_defaults(fn=cmd_jobs)
-    pb = sub.add_parser("publish", help="write today's journal page and commit it (with lab/memory.md) to the repository")
+    pb = sub.add_parser("publish", help="commit the lab's output (journal, trades, equity curve, lab memory) to the repository")
     pb.add_argument("--no-push", action="store_true", help="commit only")
-    pb.add_argument("--dry-run", action="store_true", help="write the page but do not touch git")
+    pb.add_argument("--dry-run", action="store_true", help="write the files but do not touch git")
+    pb.add_argument("--if-due", action="store_true", help="commit only if one of today's slots has come due (what the engine does)")
+    pb.add_argument("--plan", action="store_true", help="print today's commit slots and exit")
+    pb.add_argument("--reason", default=None, help="prefix for the commit message")
     pb.set_defaults(fn=cmd_publish)
     s = sub.add_parser("seed", help="create the seed population")
     s.set_defaults(fn=cmd_seed)

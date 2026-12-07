@@ -104,11 +104,14 @@ retire variants, create new variants, or (weekly) write a brand-new family into
 `sentinel/strategies/evolved/`, which is loaded only after an AST allow-list check and a
 passing backtest. Its running notebook lives in `lab/memory.md`.
 
-Every day after the analyst session the engine writes a journal page under
-`lab/journal/` (account, trades, population, lifecycle changes, what Claude found and
-which proposals survived) and commits it together with `lab/memory.md`, then pushes.
-That commit is the lab's public record; `publish:` in `config.yaml` turns it off or makes
-it commit without pushing.
+The engine publishes its own record to this repository through the day. Each day draws a
+number of commit slots (`publish.commits_per_day_min`..`_max`, spread over `publish.window`),
+and every slot that comes due commits what changed since the last one: the day's journal
+page under `lab/journal/` (account, trades, population, lifecycle changes, what Claude
+found and which proposals survived), the closed trades in `lab/trades/<day>.csv`, the
+daily equity curve in `lab/equity.csv`, and `lab/memory.md`. Claude sessions and
+tournament transitions commit as soon as they finish. A slot with nothing new makes no
+commit. `publish:` in `config.yaml` turns this off or makes it commit without pushing.
 
 ## Command line
 
@@ -118,7 +121,7 @@ python -m sentinel backtest --family trend_ema --params '{"fast": 9}' --days 45 
 python -m sentinel backtest --variant trend_ema#2 --walk-forward 3
 python -m sentinel research --kind analyst [--dry-run]     # one session now (dry-run writes the prompt only)
 python -m sentinel tournament | attribution | optimize     # run a learning job once
-python -m sentinel publish [--no-push] [--dry-run]         # write today's journal page and commit it
+python -m sentinel publish [--no-push] [--dry-run] [--plan] # commit the lab's output now (--plan: today's slots)
 python -m sentinel doctor
 pytest                                                     # 30-second offline test suite
 ```

@@ -89,7 +89,6 @@ class SchedulesCfg(BaseModel):
     optimizer: str = "Sat 09:00"
     analyst: str = "16:45"
     strategist: str = "Sun 10:00"
-    publish: str = "17:00"             # daily journal page, committed and pushed (after the analyst)
 
 
 class LearnCfg(BaseModel):
@@ -129,11 +128,19 @@ class ClaudeCfg(BaseModel):
 
 
 class PublishCfg(BaseModel):
-    """The daily journal: lab/journal/<day>.md and lab/memory.md committed to the repository and pushed."""
+    """Commits of the lab's output (journal pages, trades, equity curve, lab memory) to the repository.
+
+    Each NY day draws between commits_per_day_min and commits_per_day_max commit slots at random inside
+    `window`; a slot commits only what changed. Claude sessions and tournament transitions commit at once.
+    """
     enabled: bool = True
     push: bool = True
     remote: str = "origin"
     git: str = "git"
+    commits_per_day_min: int = 1
+    commits_per_day_max: int = 20
+    window: str = "06:00-23:30"        # NY wall clock; the day's slots fall inside it
+    check_every_minutes: int = 5       # how often the engine looks for a due slot
 
 
 class ServerCfg(BaseModel):

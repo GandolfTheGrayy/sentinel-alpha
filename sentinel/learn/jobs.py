@@ -75,7 +75,7 @@ class JobRunner:
         e.schedule("optimizer", sc.optimizer, lambda: self.submit("optimizer", self.optimizer_job))
         e.schedule("analyst", sc.analyst, lambda: self.submit("analyst", lambda: self.research_job("analyst")))
         e.schedule("strategist", sc.strategist, lambda: self.submit("strategist", lambda: self.research_job("strategist")))
-        e.schedule("publish", sc.publish, lambda: self.submit("publish", self.publish_job))
+        e.schedule_every("publish", self.s.publish.check_every_minutes, lambda: self.submit("publish", self.publish_job))
         e.budget_provider = lambda: self.gov.status(e.now(), next_runs={"analyst": to_iso(e.next_fire_of("analyst")) if e.next_fire_of("analyst") else None,
                                                                          "strategist": to_iso(e.next_fire_of("strategist")) if e.next_fire_of("strategist") else None})
 
@@ -99,6 +99,9 @@ class JobRunner:
         self.engine.population_dirty = True
         for c in res["changes"]:
             self.engine.emit_threadsafe("event", {"ts": now_iso(), "level": "info", "kind": "tournament", "message": f"{c['variant_id']}: {c['from']} -> {c['to']} ({c['reason']})", "data": c})
+        if res["changes"] and self.s.publish.enabled:
+            n = len(res["changes"])
+            self.submit("publish", lambda: self.publish_job(force=True, reason=f"tournament: {n} lifecycle transition{'s' if n != 1 else ''}"))
         return res
 
     def attribution_job(self) -> dict[str, Any]:
@@ -126,13 +129,16 @@ class JobRunner:
         self.engine.population_dirty = True
         run = self.db.run(run_id) if run_id else None
         self.engine.emit_threadsafe("event", {"ts": now_iso(), "level": "info", "kind": "research", "message": f"{kind} session finished: {run['status'] if run else 'n/a'}", "data": {"run_id": run_id}})
+        if run and run["status"] == "ok" and self.s.publish.enabled:
+            accepted = sum(1 for p in run["proposals"] if p["status"] == "accepted")
+            self.submit("publish", lambda: self.publish_job(force=True, reason=f"{kind} session #{run_id}: {len(run['proposals'])} proposals, {accepted} accepted"))
         return {"run_id": run_id, "status": run["status"] if run else None}
 
-    def publish_job(self) -> dict[str, Any]:
-        """Write the day's journal page and commit it (with lab/memory.md) to the repository."""
+    def publish_job(self, *, force: bool = False, reason: str | None = None) -> dict[str, Any]:
+        """Commit the lab's output when a slot is due (or at once with force), and push."""
         if not self.s.publish.enabled:
             return {"skipped": "publish.enabled is false"}
-        res = publish(self.db, self.s, self.engine.status(), self.engine.now(), log=self.engine.log)
+        res = publish(self.db, self.s, self.engine.status(), self.engine.now(), log=self.engine.log, force=force, reason=reason)
         if res.get("committed"):
             if res.get("pushed"):
                 self.engine.record_event("system", f"journal {res['day']} committed as {res['sha']} and pushed", "info", {"sha": res["sha"], "page": res["page"]})
@@ -140,7 +146,7 @@ class JobRunner:
                 self.engine.record_event("system", f"journal {res['day']} committed as {res['sha']}; push failed: {res.get('push_error', '')[:160]}", "warn", {"sha": res["sha"]})
             else:
                 self.engine.record_event("system", f"journal {res['day']} committed as {res['sha']}", "info", {"sha": res["sha"]})
-        elif res.get("reason") not in (None, "no changes"):
+        elif res.get("reason") not in (None, "no changes", "no slot due"):
             self.engine.record_event("system", f"journal not committed: {res['reason']}", "warn", {})
         return res
 
