@@ -32,3 +32,4 @@ exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pn
 2026-12-08T20:05:00Z,2026-12-08T19:15:00Z,meanrev_bb#3,meanrev_bb,TLT,long,12.0,80.72,80.54,-2.16,-1.0147,0.0,50.0,stop
 2026-12-08T20:59:00Z,2026-12-08T15:45:00Z,meanrev_bb#5,meanrev_bb,JPM,long,3.0,306.87,311.49,13.86,2.1266,0.0,314.0,session_end
 2026-12-08T20:59:00Z,2026-12-08T18:15:00Z,meanrev_bb#3,meanrev_bb,IWM,short,3.0,270.15,270.603333,-1.36,-0.46,0.0,164.0,session_end
+2026-12-08T22:45:00Z,2026-12-08T14:45:00Z,random_entry#1,random_entry,GLD,short,1.0,346.16,344.62,1.54,0.9084,0.0,480.0,time
