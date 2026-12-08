@@ -24,3 +24,11 @@ exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pn
 2026-12-08T16:00:00Z,2026-12-06T13:00:00Z,trend_ema#2,trend_ema,BTC/USD,long,0.054889,46505.32,46308.18,-10.8208,-0.0946,0.0,3060.0,signal
 2026-12-08T16:05:00Z,2026-12-08T15:00:00Z,breakout_orb#2,breakout_orb,AVGO,short,16.0,310.345,307.01,53.36,1.9727,0.0,65.0,target
 2026-12-08T17:07:00Z,2026-12-08T15:45:00Z,vwap_revert#2,vwap_revert,JPM,long,3.0,306.76,310.06,9.9,2.0073,0.0,82.0,target
+2026-12-08T19:15:00Z,2026-12-08T14:45:00Z,meanrev_bb#3,meanrev_bb,QQQ,short,1.0,649.68,649.66,0.02,0.0053,0.0,270.0,time
+2026-12-08T19:15:00Z,2026-12-08T14:45:00Z,meanrev_bb#3,meanrev_bb,MSFT,short,2.0,473.245,473.78,-1.07,-0.1335,0.0,270.0,time
+2026-12-08T19:22:00Z,2026-12-08T14:45:00Z,meanrev_bb#5,meanrev_bb,MSFT,short,2.0,472.375,475.955,-7.16,-1.0354,0.0,277.0,stop
+2026-12-08T19:32:00Z,2026-12-08T19:00:00Z,trend_ema#1,trend_ema,AVAX/USD,long,1169.590088,5.781192642,5.657376167,-144.8145,-1.1077,0.0,32.0,stop
+2026-12-08T19:45:00Z,2026-12-08T15:45:00Z,meanrev_bb#5,meanrev_bb,XLF,long,17.0,55.88,56.26,6.46,1.7722,0.0,240.0,signal
+2026-12-08T20:05:00Z,2026-12-08T19:15:00Z,meanrev_bb#3,meanrev_bb,TLT,long,12.0,80.72,80.54,-2.16,-1.0147,0.0,50.0,stop
+2026-12-08T20:59:00Z,2026-12-08T15:45:00Z,meanrev_bb#5,meanrev_bb,JPM,long,3.0,306.87,311.49,13.86,2.1266,0.0,314.0,session_end
+2026-12-08T20:59:00Z,2026-12-08T18:15:00Z,meanrev_bb#3,meanrev_bb,IWM,short,3.0,270.15,270.603333,-1.36,-0.46,0.0,164.0,session_end
