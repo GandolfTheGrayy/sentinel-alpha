@@ -36,3 +36,4 @@ exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pn
 2026-12-08T00:25:00Z,2026-12-07T17:00:00Z,trend_ema#1,trend_ema,BTC/USD,long,0.171487,47458.612450868,47162.267914281,-50.8192,-0.3344,0.0,445.0,stop
 2026-12-08T00:30:00Z,2026-12-07T17:00:00Z,trend_ema#4,trend_ema,BTC/USD,long,0.018471,47442.9,47117.007770202,-6.0196,-0.3744,0.0,450.0,signal
 2026-12-08T01:00:00Z,2026-12-06T10:00:00Z,trend_ema#2,trend_ema,ETH/USD,long,1.940401,1407.1,1432.218447584,48.7399,0.3956,0.0,2340.0,signal
+2026-12-08T04:30:00Z,2026-12-07T20:30:00Z,random_entry#1,random_entry,XOM,long,3.0,162.446667,162.16,-0.86,-0.3407,0.0,480.0,time
