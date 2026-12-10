@@ -22,3 +22,5 @@ exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pn
 2026-12-10T20:05:00Z,2026-12-10T15:05:00Z,breakout_orb#1,breakout_orb,XLE,short,92.0,62.12,61.8,29.44,1.5123,0.0,300.0,time
 2026-12-10T20:05:00Z,2026-12-10T15:05:00Z,breakout_orb#1,breakout_orb,GLD,short,16.0,343.09,338.55,72.64,1.7156,0.0,300.0,time
 2026-12-10T20:59:00Z,2026-12-10T14:45:00Z,meanrev_bb#5,meanrev_bb,AVGO,short,2.0,340.86,322.525,36.67,4.6791,0.0,374.0,session_end
+2026-12-10T22:45:00Z,2026-12-10T21:36:00Z,random_entry#1,random_entry,SOL/USD,long,8.220634,58.96,58.184,-6.3792,-1.0332,0.0,69.0,stop
+2026-12-10T22:48:00Z,2026-12-10T18:30:00Z,random_entry#1,random_entry,ETH/USD,long,0.327377,1465.33,1448.693,-5.4466,-0.9243,0.0,258.0,stop
