@@ -1,0 +1,16 @@
+exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pnl_r,fees,hold_minutes,exit_reason
+2026-12-11T07:46:00Z,2026-12-11T06:45:00Z,random_entry#1,random_entry,LTC/USD,long,13.246927,36.772,36.18,-7.8422,-0.9457,0.0,61.0,stop
+2026-12-11T07:49:00Z,2026-12-11T03:43:00Z,random_entry#1,random_entry,ETH/USD,long,0.334688,1449.19,1430.09,-6.3925,-1.5411,0.0,246.0,stop
+2026-12-11T14:35:00Z,2026-12-10T20:50:00Z,overnight#1,overnight,TLT,long,9.0,81.5,81.78,2.52,0.1445,0.0,1065.0,time
+2026-12-11T14:35:00Z,2026-11-18T14:35:00Z,xs_momentum#1,xs_momentum,META,long,1.0,618.76,669.1,50.34,0.7674,0.0,33120.0,rebalance
+2026-12-11T15:13:00Z,2026-12-11T14:45:00Z,meanrev_bb#5,meanrev_bb,XOM,long,6.0,153.79,152.831667,-5.75,-0.8458,0.0,28.0,stop
+2026-12-11T15:24:00Z,2026-12-11T14:50:00Z,breakout_orb#2,breakout_orb,GOOGL,short,9.0,264.896667,266.166667,-11.43,-1.1898,0.0,34.0,stop
+2026-12-11T15:32:00Z,2026-12-11T15:10:00Z,breakout_orb#1,breakout_orb,GLD,short,23.0,337.98,339.28,-29.9,-1.2609,0.0,22.0,stop
+2026-12-11T15:39:00Z,2026-12-11T14:45:00Z,meanrev_bb#5,meanrev_bb,XLE,long,16.0,59.22,58.83,-6.24,-0.9542,0.0,54.0,stop
+2026-12-11T15:48:00Z,2026-12-11T15:00:00Z,meanrev_bb#3,meanrev_bb,AVGO,short,3.0,332.63,340.336667,-23.12,-1.0651,0.0,48.0,stop
+2026-12-11T16:00:00Z,2026-12-10T16:00:00Z,trend_ema#5,trend_ema,AMD,short,1.0,417.85,414.64,3.21,0.2269,0.0,1440.0,time
+2026-12-11T16:00:00Z,2026-12-10T16:00:00Z,trend_ema#6,trend_ema,AMD,short,1.0,418.16,414.64,3.52,0.2544,0.0,1440.0,time
+2026-12-11T16:00:00Z,2026-12-10T16:00:00Z,trend_ema#7,trend_ema,AMD,short,1.0,417.56,414.6,2.96,0.3468,0.0,1440.0,time
+2026-12-11T17:31:00Z,2026-12-11T16:55:00Z,breakout_orb#1,breakout_orb,NFLX,long,133.0,60.439699,61.48,138.36,2.1711,0.0,36.0,target
+2026-12-11T17:45:00Z,2026-12-10T16:00:00Z,trend_ema#8,trend_ema,AMD,short,1.0,417.64,422.49,-4.85,-0.3378,0.0,1545.0,signal
+2026-12-11T18:00:00Z,2026-12-11T15:30:00Z,meanrev_bb#3,meanrev_bb,AMZN,short,5.0,253.746,253.23,2.58,0.2234,0.0,150.0,signal
