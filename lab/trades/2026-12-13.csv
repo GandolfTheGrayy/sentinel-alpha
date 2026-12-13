@@ -2,3 +2,6 @@ exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pn
 2026-12-13T05:01:00Z,2026-12-13T02:39:00Z,random_entry#1,random_entry,ETH/USD,long,0.332145,1468.583,1489.17,6.8379,2.9216,0.0,142.0,target
 2026-12-13T07:02:00Z,2026-12-13T05:30:00Z,random_entry#1,random_entry,SOL/USD,long,8.354713,58.322,57.838,-4.0437,-1.0914,0.0,92.0,stop
 2026-12-13T15:00:00Z,2026-12-11T15:00:00Z,trend_ema#8,trend_ema,META,long,1.0,668.29,687.21,18.92,1.707,0.0,2880.0,time
+2026-12-13T16:37:00Z,2026-12-13T15:02:00Z,random_entry#1,random_entry,ETH/USD,long,0.328088,1484.58,1469.2,-5.046,-1.1292,0.0,95.0,stop
+2026-12-13T19:00:00Z,2026-12-11T19:00:00Z,trend_ema#8,trend_ema,AMZN,short,3.0,252.653333,252.27,1.15,0.1679,0.0,2880.0,time
+2026-12-13T19:15:00Z,2026-12-11T19:15:00Z,trend_ema#8,trend_ema,NVDA,long,1.0,128.06,127.39,-0.67,-0.3873,0.0,2880.0,time
