@@ -1,0 +1,2 @@
+exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pnl_r,fees,hold_minutes,exit_reason
+2026-12-14T14:35:00Z,2026-12-11T20:50:00Z,overnight#1,overnight,TLT,long,10.0,81.83,82.055,2.25,0.1132,0.0,3945.0,time
