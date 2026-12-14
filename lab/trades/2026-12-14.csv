@@ -17,3 +17,7 @@ exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pn
 2026-12-14T17:31:00Z,2026-12-14T17:00:00Z,meanrev_bb#5,meanrev_bb,AAPL,long,2.0,334.45,332.69,-3.52,-1.0093,0.0,31.0,stop
 2026-12-14T17:55:00Z,2026-12-14T17:30:00Z,trend_ema#7,trend_ema,AMZN,short,3.0,250.79,252.55,-5.28,-1.0667,0.0,25.0,stop
 2026-12-14T18:00:00Z,2026-12-14T14:45:00Z,meanrev_bb#3,meanrev_bb,TSLA,short,2.0,367.565,362.29,10.55,0.8858,0.0,195.0,signal
+2026-12-14T18:35:00Z,2026-12-14T17:30:00Z,trend_ema#7,trend_ema,QQQ,short,1.0,634.78,638.42,-3.64,-1.0479,0.0,65.0,stop
+2026-12-14T18:35:00Z,2026-12-14T17:45:00Z,trend_ema#1,trend_ema,AMZN,short,25.0,251.266,253.85,-64.6,-1.0624,0.0,50.0,stop
+2026-12-14T18:35:00Z,2026-12-14T17:45:00Z,trend_ema#3,trend_ema,AMZN,short,13.0,251.205385,253.836923,-34.21,-1.0557,0.0,50.0,stop
+2026-12-14T18:35:00Z,2026-12-14T17:45:00Z,trend_ema#5,trend_ema,AMZN,short,31.0,251.31,253.84,-78.43,-1.0594,0.0,50.0,stop
