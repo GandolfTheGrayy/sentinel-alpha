@@ -1,0 +1,7 @@
+exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pnl_r,fees,hold_minutes,exit_reason
+2026-12-15T14:42:00Z,2026-12-14T17:30:00Z,trend_ema#1,trend_ema,META,short,9.0,657.583333,670.29,-114.36,-1.2415,0.0,1272.0,stop
+2026-12-15T14:42:00Z,2026-12-14T17:30:00Z,trend_ema#3,trend_ema,META,short,5.0,658.17,669.98,-59.05,-1.2241,0.0,1272.0,stop
+2026-12-15T14:42:00Z,2026-12-14T17:30:00Z,trend_ema#6,trend_ema,META,short,1.0,657.8,669.98,-12.18,-1.2158,0.0,1272.0,stop
+2026-12-15T14:42:00Z,2026-12-14T17:30:00Z,trend_ema#8,trend_ema,META,short,1.0,657.09,670.0,-12.91,-1.2034,0.0,1272.0,stop
+2026-12-15T14:42:00Z,2026-12-15T13:41:00Z,random_entry#1,random_entry,SOL/USD,long,8.482244,56.263,55.6442,-5.2488,-1.1627,0.0,61.0,stop
+2026-12-15T14:51:00Z,2026-12-15T14:45:00Z,meanrev_bb#3,meanrev_bb,GLD,short,3.0,337.44,338.92,-4.44,-1.6225,0.0,6.0,stop
