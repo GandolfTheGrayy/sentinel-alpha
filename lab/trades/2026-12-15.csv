@@ -5,3 +5,11 @@ exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pn
 2026-12-15T14:42:00Z,2026-12-14T17:30:00Z,trend_ema#8,trend_ema,META,short,1.0,657.09,670.0,-12.91,-1.2034,0.0,1272.0,stop
 2026-12-15T14:42:00Z,2026-12-15T13:41:00Z,random_entry#1,random_entry,SOL/USD,long,8.482244,56.263,55.6442,-5.2488,-1.1627,0.0,61.0,stop
 2026-12-15T14:51:00Z,2026-12-15T14:45:00Z,meanrev_bb#3,meanrev_bb,GLD,short,3.0,337.44,338.92,-4.44,-1.6225,0.0,6.0,stop
+2026-12-15T15:15:00Z,2026-12-15T14:50:00Z,breakout_orb#2,breakout_orb,XLE,long,31.0,58.24,57.91,-10.23,-1.315,0.0,25.0,stop
+2026-12-15T15:16:00Z,2026-12-15T15:05:00Z,breakout_orb#2,breakout_orb,TLT,long,22.0,82.15,82.2,1.1,0.4266,0.0,11.0,target
+2026-12-15T15:23:00Z,2026-12-15T15:10:00Z,breakout_orb#1,breakout_orb,AMZN,short,31.0,254.681935,255.66,-30.32,-0.8187,0.0,13.0,stop
+2026-12-15T15:23:00Z,2026-12-15T15:15:00Z,breakout_orb#1,breakout_orb,QQQ,short,12.0,630.964167,633.66,-32.35,-0.806,0.0,8.0,stop
+2026-12-15T15:23:00Z,2026-12-15T15:15:00Z,breakout_orb#2,breakout_orb,NVDA,short,2.0,119.965,121.07,-2.21,-0.7973,0.0,8.0,stop
+2026-12-15T15:24:00Z,2026-12-15T15:15:00Z,breakout_orb#1,breakout_orb,META,short,3.0,664.676667,671.23,-19.66,-1.2751,0.0,9.0,stop
+2026-12-15T15:42:00Z,2026-12-15T15:05:00Z,breakout_orb#1,breakout_orb,TLT,long,96.0,82.141146,82.0,-13.55,-1.3028,0.0,37.0,stop
+2026-12-15T16:00:00Z,2026-12-15T14:45:00Z,meanrev_bb#3,meanrev_bb,TSLA,short,3.0,378.083333,367.683333,31.2,2.0083,0.0,75.0,signal
