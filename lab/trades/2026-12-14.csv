@@ -24,3 +24,4 @@ exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pn
 2026-12-15T02:32:00Z,2026-12-14T14:45:00Z,meanrev_bb#5,meanrev_bb,TSLA,short,2.0,367.6,366.53,2.14,0.2591,0.0,707.0,time
 2026-12-15T02:32:00Z,2026-12-14T17:30:00Z,meanrev_bb#5,meanrev_bb,SPY,long,1.0,699.44,702.06,2.62,1.3685,0.0,542.0,time
 2026-12-15T02:32:00Z,2026-12-14T17:30:00Z,meanrev_bb#5,meanrev_bb,XLF,long,17.0,53.734118,53.975,4.095,1.8876,0.0,542.0,time
+2026-12-15T03:15:00Z,2026-12-14T19:15:00Z,random_entry#1,random_entry,AMZN,short,1.0,253.92,253.33,0.59,0.2571,0.0,480.0,time
