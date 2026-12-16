@@ -9,3 +9,9 @@ exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pn
 2026-12-16T14:38:00Z,2026-12-15T18:30:00Z,trend_ema#6,trend_ema,META,short,1.0,666.34,670.0,-3.66,-0.5005,0.0,1208.0,stop
 2026-12-16T14:39:00Z,2026-12-15T18:30:00Z,trend_ema#7,trend_ema,META,short,1.0,666.34,672.1,-5.76,-1.348,0.0,1209.0,stop
 2026-12-16T14:39:00Z,2026-12-15T18:30:00Z,trend_ema#8,trend_ema,META,short,1.0,666.34,672.1,-5.76,-0.7877,0.0,1209.0,stop
+2026-12-16T15:00:00Z,2026-12-16T14:45:00Z,meanrev_bb#5,meanrev_bb,AMZN,long,3.0,247.756667,246.05,-5.12,-1.0778,0.0,15.0,stop
+2026-12-16T15:01:00Z,2026-12-16T14:50:00Z,breakout_orb#2,breakout_orb,XOM,short,13.0,145.945384,146.39,-5.78,-1.3272,0.0,11.0,stop
+2026-12-16T15:07:00Z,2026-12-16T14:50:00Z,breakout_orb#2,breakout_orb,TLT,long,23.0,81.909565,81.77,-3.21,-1.2261,0.0,17.0,stop
+2026-12-16T15:08:00Z,2026-12-16T13:30:00Z,crypto_mtf#1,crypto_mtf,LTC/USD,long,69.626241,41.0743,40.35,-50.4303,-1.0349,0.0,98.0,stop
+2026-12-16T15:11:00Z,2026-12-16T14:55:00Z,breakout_orb#2,breakout_orb,MSFT,short,4.0,419.25,422.3,-12.2,-1.1149,0.0,16.0,stop
+2026-12-16T15:21:00Z,2026-12-16T14:45:00Z,meanrev_bb#5,meanrev_bb,TLT,long,11.0,81.732727,81.58,-1.68,-1.0316,0.0,36.0,stop
