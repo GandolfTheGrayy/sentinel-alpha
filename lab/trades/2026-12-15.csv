@@ -31,3 +31,5 @@ exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pn
 2026-12-15T18:17:00Z,2026-12-15T16:30:00Z,trend_ema#7,trend_ema,META,long,1.0,672.24,666.67,-5.57,-1.1008,0.0,107.0,stop
 2026-12-15T18:43:00Z,2026-12-15T15:00:00Z,breakout_orb#2,breakout_orb,QQQ,short,2.0,633.145,629.93,6.43,1.0601,0.0,223.0,target
 2026-12-15T21:54:00Z,2026-12-15T18:15:00Z,vwap_revert#2,vwap_revert,AMD,short,2.0,424.075,418.865,10.42,1.3425,0.0,219.0,session_end
+2026-12-15T23:20:00Z,2026-12-15T21:56:00Z,random_entry#1,random_entry,ETH/USD,long,0.338842,1400.58,1385.406,-5.1416,-1.4774,0.0,84.0,stop
+2026-12-15T23:30:00Z,2026-12-09T17:30:00Z,trend_ema#2,trend_ema,MSFT,short,11.0,457.84,422.34,390.5,3.6747,0.0,9000.0,time
