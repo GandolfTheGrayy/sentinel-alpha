@@ -1,3 +1,11 @@
 exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pnl_r,fees,hold_minutes,exit_reason
 2026-12-16T13:20:00Z,2026-12-15T16:45:00Z,random_entry#1,random_entry,AVAX/USD,long,86.560351,5.52,5.582,5.3667,0.7871,0.0,1235.0,time
 2026-12-16T13:20:00Z,2026-12-15T18:30:00Z,random_entry#1,random_entry,AAPL,short,1.0,328.9,327.665,1.235,0.5257,0.0,1130.0,time
+2026-12-16T14:22:00Z,2026-12-16T14:15:00Z,random_entry#1,random_entry,SOL/USD,long,8.723045,54.949,54.35,-5.2251,-0.9985,0.0,7.0,stop
+2026-12-16T14:31:00Z,2026-12-14T17:00:00Z,trend_ema#8,trend_ema,NVDA,short,7.0,126.235714,122.345,27.235,2.1057,0.0,2731.0,stop
+2026-12-16T14:31:00Z,2026-12-14T17:30:00Z,trend_ema#8,trend_ema,QQQ,short,1.0,634.43,634.28,0.15,0.0252,0.0,2701.0,stop
+2026-12-16T14:38:00Z,2026-12-15T18:30:00Z,trend_ema#3,trend_ema,META,short,11.0,666.365455,669.937273,-39.29,-0.4902,0.0,1208.0,stop
+2026-12-16T14:38:00Z,2026-12-15T18:30:00Z,trend_ema#5,trend_ema,META,short,11.0,666.34,670.0,-40.26,-0.5005,0.0,1208.0,stop
+2026-12-16T14:38:00Z,2026-12-15T18:30:00Z,trend_ema#6,trend_ema,META,short,1.0,666.34,670.0,-3.66,-0.5005,0.0,1208.0,stop
+2026-12-16T14:39:00Z,2026-12-15T18:30:00Z,trend_ema#7,trend_ema,META,short,1.0,666.34,672.1,-5.76,-1.348,0.0,1209.0,stop
+2026-12-16T14:39:00Z,2026-12-15T18:30:00Z,trend_ema#8,trend_ema,META,short,1.0,666.34,672.1,-5.76,-0.7877,0.0,1209.0,stop
