@@ -24,3 +24,9 @@ exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pn
 2026-12-16T16:47:00Z,2026-12-16T14:50:00Z,breakout_orb#2,breakout_orb,IWM,short,7.0,256.425714,257.288571,-6.04,-1.7481,0.0,117.0,stop
 2026-12-16T16:49:00Z,2026-12-16T14:45:00Z,meanrev_bb#3,meanrev_bb,TLT,long,13.0,81.74,81.53,-2.73,-0.9642,0.0,124.0,stop
 2026-12-16T17:20:00Z,2026-12-16T15:30:00Z,meanrev_bb#5,meanrev_bb,TLT,long,11.0,81.66,81.45,-2.31,-1.0303,0.0,110.0,stop
+2026-12-16T18:41:00Z,2026-12-16T14:45:00Z,meanrev_bb#3,meanrev_bb,AMD,short,1.0,435.98,447.98,-12.0,-1.1417,0.0,236.0,stop
+2026-12-16T18:50:00Z,2026-12-16T16:50:00Z,breakout_orb#1,breakout_orb,SPY,long,11.0,692.64,697.386364,52.21,2.6374,0.0,120.0,target
+2026-12-16T19:10:00Z,2026-12-16T15:00:00Z,trend_ema#1,trend_ema,GLD,short,9.0,334.0,333.74,2.34,0.1367,0.0,250.0,stop
+2026-12-16T19:10:00Z,2026-12-16T15:00:00Z,trend_ema#3,trend_ema,GLD,short,23.0,333.97,333.74,5.29,0.119,0.0,250.0,stop
+2026-12-16T19:10:00Z,2026-12-16T15:00:00Z,trend_ema#5,trend_ema,GLD,short,23.0,333.878696,333.753043,2.89,0.0621,0.0,250.0,stop
+2026-12-16T19:10:00Z,2026-12-16T15:00:00Z,trend_ema#6,trend_ema,GLD,short,2.0,333.735,333.74,-0.01,-0.0023,0.0,250.0,stop
