@@ -36,3 +36,7 @@ exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pn
 2026-12-16T20:04:00Z,2026-12-16T14:45:00Z,trend_ema#7,trend_ema,GLD,short,2.0,333.86,334.41,-1.1,-1.0677,0.0,319.0,stop
 2026-12-16T20:45:00Z,2026-12-16T19:00:00Z,meanrev_bb#3,meanrev_bb,TSLA,short,2.0,367.71,364.99,5.44,0.6749,0.0,105.0,signal
 2026-12-16T20:56:00Z,2026-12-16T19:00:00Z,meanrev_bb#3,meanrev_bb,NVDA,short,8.0,122.29,124.33,-16.32,-1.0773,0.0,116.0,stop
+2026-12-16T20:59:00Z,2026-12-16T15:00:00Z,meanrev_bb#5,meanrev_bb,AMZN,long,3.0,245.94,250.37,13.29,3.1155,0.0,359.0,session_end
+2026-12-16T20:59:00Z,2026-12-16T18:45:00Z,meanrev_bb#3,meanrev_bb,AMD,short,1.0,451.12,455.06,-3.94,-0.4145,0.0,134.0,session_end
+2026-12-16T20:59:00Z,2026-12-16T19:00:00Z,meanrev_bb#3,meanrev_bb,QQQ,short,1.0,639.59,639.58,0.01,0.0021,0.0,119.0,session_end
+2026-12-16T20:59:00Z,2026-12-16T19:00:00Z,meanrev_bb#5,meanrev_bb,QQQ,short,1.0,639.42,639.55,-0.13,-0.037,0.0,119.0,session_end
