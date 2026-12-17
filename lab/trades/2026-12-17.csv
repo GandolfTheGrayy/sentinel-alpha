@@ -3,3 +3,11 @@ exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pn
 2026-12-17T14:49:00Z,2026-12-17T14:45:00Z,meanrev_bb#5,meanrev_bb,META,short,1.0,703.13,708.37,-5.24,-1.33,0.0,4.0,stop
 2026-12-17T15:07:00Z,2026-12-17T14:45:00Z,meanrev_bb#3,meanrev_bb,AMZN,short,3.0,255.81,258.43,-7.86,-1.0091,0.0,22.0,stop
 2026-12-17T15:08:00Z,2026-12-17T14:45:00Z,meanrev_bb#5,meanrev_bb,QQQ,short,1.0,655.26,659.18,-3.92,-1.1204,0.0,23.0,stop
+2026-12-17T15:16:00Z,2026-12-17T14:50:00Z,breakout_orb#2,breakout_orb,META,long,4.0,709.9775,701.83,-32.59,-1.2661,0.0,26.0,stop
+2026-12-17T16:10:00Z,2026-12-17T14:50:00Z,breakout_orb#2,breakout_orb,GOOGL,long,12.0,275.24,277.99,33.0,1.6563,0.0,80.0,target
+2026-12-17T16:12:00Z,2026-12-17T14:45:00Z,meanrev_bb#5,meanrev_bb,AMD,short,2.0,484.675,491.14,-12.93,-1.0226,0.0,87.0,stop
+2026-12-17T16:13:00Z,2026-12-17T14:45:00Z,meanrev_bb#3,meanrev_bb,QQQ,short,1.0,654.53,660.78,-6.25,-1.0296,0.0,88.0,stop
+2026-12-17T16:19:00Z,2026-12-17T14:50:00Z,breakout_orb#2,breakout_orb,IWM,long,13.0,262.67,263.9,15.99,1.2149,0.0,89.0,target
+2026-12-17T16:30:00Z,2026-12-17T14:45:00Z,meanrev_bb#3,meanrev_bb,MSFT,short,2.0,435.09,440.55,-10.92,-1.0505,0.0,105.0,stop
+2026-12-17T16:48:00Z,2026-12-17T14:45:00Z,meanrev_bb#5,meanrev_bb,NVDA,short,7.0,133.83,136.304286,-17.32,-1.0894,0.0,123.0,stop
+2026-12-17T16:49:00Z,2026-12-17T15:05:00Z,breakout_orb#1,breakout_orb,SPY,long,11.0,711.216364,715.9,51.52,1.9188,0.0,104.0,target
