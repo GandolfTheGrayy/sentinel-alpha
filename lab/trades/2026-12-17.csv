@@ -1,0 +1,5 @@
+exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pnl_r,fees,hold_minutes,exit_reason
+2026-12-17T14:35:00Z,2026-12-16T20:50:00Z,overnight#1,overnight,TLT,long,9.0,81.64,80.94,-6.3,-0.3779,0.0,1065.0,time
+2026-12-17T14:49:00Z,2026-12-17T14:45:00Z,meanrev_bb#5,meanrev_bb,META,short,1.0,703.13,708.37,-5.24,-1.33,0.0,4.0,stop
+2026-12-17T15:07:00Z,2026-12-17T14:45:00Z,meanrev_bb#3,meanrev_bb,AMZN,short,3.0,255.81,258.43,-7.86,-1.0091,0.0,22.0,stop
+2026-12-17T15:08:00Z,2026-12-17T14:45:00Z,meanrev_bb#5,meanrev_bb,QQQ,short,1.0,655.26,659.18,-3.92,-1.1204,0.0,23.0,stop
