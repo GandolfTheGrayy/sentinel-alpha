@@ -1,0 +1,12 @@
+exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pnl_r,fees,hold_minutes,exit_reason
+2026-12-18T14:31:00Z,2026-12-17T15:30:00Z,trend_ema#3,trend_ema,GLD,long,8.0,335.97125,333.67,-18.41,-1.6272,0.0,1381.0,stop
+2026-12-18T14:34:00Z,2026-12-16T19:45:00Z,trend_ema#8,trend_ema,GOOGL,long,3.0,265.46,276.33,32.61,4.857,0.0,2569.0,stop
+2026-12-18T14:35:00Z,2026-12-17T20:50:00Z,overnight#1,overnight,TLT,long,8.0,80.67,80.28,-3.12,-0.2043,0.0,1065.0,time
+2026-12-18T14:45:00Z,2026-12-17T14:45:00Z,trend_ema#6,trend_ema,JPM,long,3.0,294.276667,303.11,26.5,4.9396,0.0,1440.0,time
+2026-12-18T14:45:00Z,2026-12-17T14:45:00Z,trend_ema#7,trend_ema,JPM,long,3.0,294.286667,303.11,26.47,9.9116,0.0,1440.0,time
+2026-12-18T15:00:00Z,2026-12-17T15:00:00Z,trend_ema#1,trend_ema,XLE,long,92.0,58.18,59.458914,117.6601,3.2354,0.0,1440.0,time
+2026-12-18T15:11:00Z,2026-12-18T14:45:00Z,meanrev_bb#3,meanrev_bb,XLF,short,47.0,54.7,54.86,-7.52,-1.1466,0.0,26.0,stop
+2026-12-18T15:15:00Z,2026-12-17T15:15:00Z,trend_ema#1,trend_ema,XOM,long,28.0,149.38,152.276071,81.09,2.4829,0.0,1440.0,time
+2026-12-18T16:02:00Z,2026-12-18T14:45:00Z,meanrev_bb#3,meanrev_bb,MSFT,short,5.0,446.452,450.17,-18.59,-1.1036,0.0,77.0,stop
+2026-12-18T16:17:00Z,2026-12-18T15:30:00Z,meanrev_bb#5,meanrev_bb,AAPL,short,3.0,334.45,336.63,-6.54,-1.0938,0.0,47.0,stop
+2026-12-18T16:22:00Z,2026-12-18T15:00:00Z,trend_ema#7,trend_ema,GLD,short,3.0,332.71,334.113333,-4.21,-1.0511,0.0,82.0,stop
