@@ -16,3 +16,7 @@ exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pn
 2026-12-18T17:45:00Z,2026-12-18T15:15:00Z,trend_ema#6,trend_ema,GLD,short,3.0,332.496667,334.83,-7.0,-1.0252,0.0,150.0,stop
 2026-12-18T17:45:00Z,2026-12-18T15:15:00Z,trend_ema#8,trend_ema,GLD,short,3.0,332.5,334.836667,-7.01,-1.0282,0.0,150.0,stop
 2026-12-18T18:22:00Z,2026-12-18T16:15:00Z,breakout_orb#1,breakout_orb,TSLA,long,18.0,392.61,389.492223,-56.12,-1.0458,0.0,127.0,stop
+2026-12-18T19:21:00Z,2026-12-16T20:30:00Z,trend_ema#8,trend_ema,IWM,long,3.0,259.206667,266.44,21.7,6.4136,0.0,2811.0,stop
+2026-12-18T19:30:00Z,2026-12-16T19:30:00Z,trend_ema#8,trend_ema,SPY,long,1.0,697.28,726.05,28.77,7.5545,0.0,2880.0,time
+2026-12-18T20:59:00Z,2026-12-18T16:30:00Z,meanrev_bb#5,meanrev_bb,AAPL,short,3.0,338.02,337.556667,1.39,0.2341,0.0,269.0,session_end
+2026-12-18T20:59:00Z,2026-12-18T20:45:00Z,meanrev_bb#3,meanrev_bb,META,long,3.0,713.03,712.45,-1.74,-0.1498,0.0,14.0,session_end
