@@ -21,3 +21,5 @@ exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pn
 2026-12-18T20:59:00Z,2026-12-18T16:30:00Z,meanrev_bb#5,meanrev_bb,AAPL,short,3.0,338.02,337.556667,1.39,0.2341,0.0,269.0,session_end
 2026-12-18T20:59:00Z,2026-12-18T20:45:00Z,meanrev_bb#3,meanrev_bb,META,long,3.0,713.03,712.45,-1.74,-0.1498,0.0,14.0,session_end
 2026-12-19T00:15:00Z,2026-12-18T16:15:00Z,random_entry#1,random_entry,MSFT,long,1.0,450.57,452.365,1.795,0.4673,0.0,480.0,time
+2026-12-19T03:00:00Z,2026-12-18T19:00:00Z,random_entry#1,random_entry,AMD,short,1.0,515.34,512.885,2.455,0.3471,0.0,480.0,time
+2026-12-19T03:45:00Z,2026-12-18T19:45:00Z,random_entry#1,random_entry,XLF,long,9.0,55.0,54.9,-0.9,-0.5512,0.0,480.0,time
