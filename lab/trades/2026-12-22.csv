@@ -2,3 +2,8 @@ exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pn
 2026-12-22T14:33:00Z,2026-12-17T16:30:00Z,trend_ema#2,trend_ema,GOOGL,long,12.0,278.285,287.69,112.86,1.5642,0.0,7083.0,stop
 2026-12-22T15:01:00Z,2026-12-22T14:45:00Z,meanrev_bb#5,meanrev_bb,AVGO,long,2.0,385.2,380.42,-9.56,-1.0865,0.0,16.0,stop
 2026-12-22T15:09:00Z,2026-12-22T14:45:00Z,meanrev_bb#3,meanrev_bb,AVGO,long,2.0,385.07,379.005,-12.13,-1.0154,0.0,24.0,stop
+2026-12-22T15:42:00Z,2026-12-22T15:20:00Z,breakout_orb#1,breakout_orb,TLT,short,48.0,79.93,79.84,4.32,1.2297,0.0,22.0,target
+2026-12-22T15:49:00Z,2026-12-22T15:30:00Z,meanrev_bb#3,meanrev_bb,MSFT,short,2.0,461.73,459.43,4.6,0.8498,0.0,19.0,target
+2026-12-22T16:15:00Z,2026-12-22T14:45:00Z,meanrev_bb#3,meanrev_bb,AAPL,short,2.0,343.11,341.56,3.1,0.8324,0.0,90.0,signal
+2026-12-22T16:21:00Z,2026-12-22T14:45:00Z,meanrev_bb#5,meanrev_bb,QQQ,long,1.0,667.81,665.19,-2.62,-1.0559,0.0,96.0,stop
+2026-12-22T16:23:00Z,2026-12-22T14:45:00Z,meanrev_bb#5,meanrev_bb,IWM,long,3.0,266.02,265.41,-1.83,-1.0792,0.0,98.0,stop
