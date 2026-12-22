@@ -11,3 +11,4 @@ exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pn
 2026-12-21T19:45:00Z,2026-12-21T15:15:00Z,meanrev_bb#3,meanrev_bb,XOM,short,9.0,155.98,156.11,-1.17,-0.1553,0.0,270.0,time
 2026-12-21T20:59:00Z,2026-12-21T15:00:00Z,meanrev_bb#5,meanrev_bb,META,short,1.0,734.08,722.13,11.95,3.3584,0.0,359.0,session_end
 2026-12-21T20:59:00Z,2026-12-21T15:15:00Z,meanrev_bb#5,meanrev_bb,TLT,long,13.0,79.82,79.99,2.21,1.445,0.0,344.0,session_end
+2026-12-22T03:15:00Z,2026-12-21T19:15:00Z,random_entry#1,random_entry,AVGO,long,1.0,395.05,399.81,4.76,1.3338,0.0,480.0,time
