@@ -4,3 +4,12 @@ exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pn
 2026-12-24T15:24:00Z,2026-12-24T14:45:00Z,meanrev_bb#5,meanrev_bb,IWM,short,3.0,268.15,268.71,-1.68,-0.9687,0.0,39.0,stop
 2026-12-24T15:34:00Z,2026-12-24T14:45:00Z,meanrev_bb#5,meanrev_bb,SPY,short,1.0,738.39,739.93,-1.54,-1.0242,0.0,49.0,stop
 2026-12-24T15:41:00Z,2026-12-22T19:15:00Z,trend_ema#8,trend_ema,TSLA,long,2.0,392.68,394.23,3.1,0.4707,0.0,2666.0,stop
+2026-12-24T17:21:00Z,2026-12-24T16:15:00Z,breakout_orb#1,breakout_orb,XLF,long,153.0,55.92,56.04,18.36,1.9306,0.0,66.0,target
+2026-12-24T17:45:00Z,2026-12-24T14:45:00Z,meanrev_bb#3,meanrev_bb,IWM,short,3.0,268.3,268.24,0.18,0.0899,0.0,180.0,signal
+2026-12-24T17:45:00Z,2026-12-24T14:45:00Z,meanrev_bb#3,meanrev_bb,NVDA,short,7.0,142.178572,141.302857,6.13,0.59,0.0,180.0,signal
+2026-12-24T17:59:00Z,2026-12-24T14:45:00Z,meanrev_bb#3,meanrev_bb,SPY,short,1.0,738.5,739.44,-0.94,-0.4733,0.0,194.0,session_end
+2026-12-24T17:59:00Z,2026-12-24T14:45:00Z,meanrev_bb#3,meanrev_bb,MSFT,short,2.0,464.03,466.24,-4.42,-0.7878,0.0,194.0,session_end
+2026-12-24T17:59:00Z,2026-12-24T14:45:00Z,meanrev_bb#5,meanrev_bb,QQQ,short,1.0,681.16,680.38,0.78,0.3088,0.0,194.0,session_end
+2026-12-24T17:59:00Z,2026-12-24T15:05:00Z,breakout_orb#1,breakout_orb,AAPL,long,24.0,344.480833,345.453334,23.34,2.0823,0.0,174.0,session_end
+2026-12-24T17:59:00Z,2026-12-24T15:15:00Z,meanrev_bb#5,meanrev_bb,XOM,short,6.0,160.04,160.003333,0.22,0.0788,0.0,164.0,session_end
+2026-12-24T17:59:00Z,2026-12-24T15:30:00Z,meanrev_bb#5,meanrev_bb,XLE,short,16.0,62.18,62.01,2.72,0.9193,0.0,149.0,session_end
