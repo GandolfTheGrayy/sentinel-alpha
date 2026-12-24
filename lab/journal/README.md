@@ -2,7 +2,7 @@
 
 One page per day, rewritten through the day as the engine trades and after each Claude session: account, trades, population, lifecycle changes, and what Claude found.
 
-- [2026-12-23](2026-12-23.md) — 19 trades, -901.09 P&L, equity 85,052
+- [2026-12-23](2026-12-23.md) — 20 trades, -784.47 P&L, equity 85,131
 - [2026-12-22](2026-12-22.md) — 19 trades, -200.52 P&L, equity 84,558
 - [2026-12-21](2026-12-21.md) — 12 trades, -55.29 P&L, equity 86,357
 - [2026-12-20](2026-12-20.md) — 0 trades, +0.00 P&L, equity 86,929
