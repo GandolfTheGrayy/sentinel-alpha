@@ -28,3 +28,8 @@ exit_ts,entry_ts,variant_id,family,symbol,side,qty,entry_price,exit_price,pnl,pn
 2026-12-29T18:44:00Z,2026-12-29T16:00:00Z,breakout_orb#1,breakout_orb,IWM,short,4.0,266.63,265.77,3.44,1.9003,0.0,164.0,target
 2026-12-29T19:00:00Z,2026-12-29T15:15:00Z,meanrev_bb#3,meanrev_bb,AMZN,long,4.0,273.2275,273.13,-0.39,-0.0958,0.0,225.0,signal
 2026-12-29T19:30:00Z,2026-12-29T15:00:00Z,meanrev_bb#3,meanrev_bb,XOM,short,6.0,162.988333,163.02,-0.19,-0.0487,0.0,270.0,time
+2026-12-29T19:54:00Z,2026-12-29T18:45:00Z,meanrev_bb#5,meanrev_bb,JPM,long,3.0,310.73,311.26,1.59,1.2144,0.0,69.0,target
+2026-12-29T20:59:00Z,2026-12-29T14:45:00Z,meanrev_bb#5,meanrev_bb,TLT,long,12.0,79.34,79.408333,0.82,1.3578,0.0,374.0,session_end
+2026-12-29T20:59:00Z,2026-12-29T15:15:00Z,meanrev_bb#5,meanrev_bb,XOM,short,6.0,163.295,162.858333,2.62,0.8345,0.0,344.0,session_end
+2026-12-29T20:59:00Z,2026-12-29T18:45:00Z,meanrev_bb#5,meanrev_bb,IWM,long,3.0,265.71,266.59,2.64,2.3564,0.0,134.0,session_end
+2026-12-29T20:59:00Z,2026-12-29T20:00:00Z,meanrev_bb#3,meanrev_bb,XLF,short,20.0,55.96,55.97,-0.2,-0.1086,0.0,59.0,session_end
